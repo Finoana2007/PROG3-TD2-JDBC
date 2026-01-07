@@ -9,7 +9,6 @@ public class DataRetriever {
         Team team = null;
         String teamQuery = "SELECT * FROM team WHERE id = ?";
         String playersQuery = "SELECT * FROM player WHERE team_id = ?";
-        player.setGoalNb((Integer) playersRs.getObject("goal_nb"));
 
         try (Connection conn = DBConnection.getDBConnection();
              PreparedStatement teamStmt = conn.prepareStatement(teamQuery)) {
@@ -74,6 +73,7 @@ public class DataRetriever {
                 player.setName(rs.getString("name"));
                 player.setAge(rs.getInt("age"));
                 player.setPosition(PlayerPositionEnum.valueOf(rs.getString("position")));
+                player.setGoalNb((Integer) playersRs.getObject("goal_nb"));
 
                 // Note: Pour récupérer l'équipe complète, vous pourriez faire une jointure
                 // ou appeler findTeamById si nécessaire
