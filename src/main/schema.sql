@@ -9,7 +9,8 @@ CREATE TABLE Player(
     name varchar(200) not null,
     age INT NOT NULL,
     position VARCHAR(50) NOT NULL,
-    team_id INT REFERENCES team(id)
+    team_id INT REFERENCES team(id),
+    goal_nb varchar(100)
 );
 
 
@@ -26,3 +27,11 @@ insert into Player values
     (3,'Jude Belingham',21,'MIDF',1),
     (4,'Robert Lewandowski',36,'STR',2),
     (5,'Antoine Griezman',33,'STR',3);
+
+ALTER TABLE player
+    ADD COLUMN goal_nb INTEGER;
+UPDATE player SET goal_nb = 0 WHERE name = 'Thibaut Courtois';
+UPDATE player SET goal_nb = 2 WHERE name = 'Dani Carvajal';
+UPDATE player SET goal_nb = 5 WHERE name = 'Jude Bellingham';
+UPDATE player SET goal_nb = NULL WHERE name = 'Robert Lewandowski';
+UPDATE player SET goal_nb = NULL WHERE name = 'Antoine Griezmann';

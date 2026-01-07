@@ -45,3 +45,18 @@ public class Team {
         return this.players.size();
     }
 }
+
+public Integer getPlayersGoals() {
+    int total = 0;
+
+    for (Player player : players) {
+        if (player.getGoalNb() == null) {
+            throw new RuntimeException(
+                    "Le nombre de buts du joueur " + player.getName() + " est encore inconnu. Calcul impossible."
+            );
+        }
+        total += player.getGoalNb();
+    }
+
+    return total;
+}

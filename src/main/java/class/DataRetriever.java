@@ -9,6 +9,7 @@ public class DataRetriever {
         Team team = null;
         String teamQuery = "SELECT * FROM team WHERE id = ?";
         String playersQuery = "SELECT * FROM player WHERE team_id = ?";
+        player.setGoalNb((Integer) playersRs.getObject("goal_nb"));
 
         try (Connection conn = DBConnection.getDBConnection();
              PreparedStatement teamStmt = conn.prepareStatement(teamQuery)) {

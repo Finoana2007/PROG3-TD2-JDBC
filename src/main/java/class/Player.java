@@ -5,7 +5,9 @@ public class Player {
     private String name;
     private int age;
     private PlayerPositionEnum position;
-    private Team team; // Référence à l'équipe
+    private Team team;
+    private Integer goalNb;
+
 
     // Constructeurs
     public Player() {}
@@ -32,4 +34,9 @@ public class Player {
 
     public Team getTeam() { return team; }
     public void setTeam(Team team) { this.team = team; }
+
+    public Integer getGoalNb() {return goalNb;}
+
+    public void setGoalNb(Integer goalNb) {this.goalNb = goalNb;}
+
 }
